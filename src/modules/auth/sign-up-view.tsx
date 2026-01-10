@@ -26,6 +26,7 @@ const formSchema = z.object({
 export const SignUpView = () =>{
     const router = useRouter();
     const [error,setError] = useState<string | null>(null)
+    
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -111,6 +112,28 @@ export const SignUpView = () =>{
                       </FormItem>
                     )}
                   />
+                  <Button onClick={()=>{
+                    authClient.signIn.social({
+                        provider: "google"
+                    })
+                    
+                  }}
+                  variant="outline"
+                  type="button"
+                  className="w-full">
+                    Google
+                  </Button>
+                  <Button onClick={()=>{
+                    authClient.signIn.social({
+                        provider: "github"
+                    })
+                    
+                  }}
+                  variant="outline"
+                  type="button"
+                  className="w-full">
+                    Github
+                  </Button>
       
                   <Button type="submit" className="w-full">
                     Sign in

@@ -40,6 +40,7 @@ export const SignInView = () =>{
             password: data.password,
         }, {
             onSuccess: (ctx) => {
+                router.push("/dashboard")
                 //redirect to the dashboard or sign in page
             },
             onError: (ctx) => {
@@ -95,6 +96,28 @@ export const SignInView = () =>{
                       </FormItem>
                     )}
                   />
+                  <Button onClick={()=>{
+                    authClient.signIn.social({
+                        provider: "github"
+                    })
+                    
+                  }}
+                  variant="outline"
+                  type="button"
+                  className="w-full">
+                    Github
+                  </Button>
+                  <Button onClick={()=>{
+                    authClient.signIn.social({
+                        provider: "google"
+                    })
+                    
+                  }}
+                  variant="outline"
+                  type="button"
+                  className="w-full">
+                    Google
+                  </Button>
       
                   <Button type="submit" className="w-full">
                     Sign in
